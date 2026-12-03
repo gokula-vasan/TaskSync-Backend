@@ -1,0 +1,1 @@
+package com.tasksync.repository; import com.tasksync.entity.Comment; import org.springframework.data.jpa.repository.JpaRepository; import java.util.*; public interface CommentRepository extends JpaRepository<Comment,Long> { List<Comment> findByTaskIdOrderByCreatedAtAsc(Long taskId); }

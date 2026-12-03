@@ -1,0 +1,1 @@
+package com.tasksync.repository; import com.tasksync.entity.Project; import org.springframework.data.jpa.repository.JpaRepository; import java.util.*; public interface ProjectRepository extends JpaRepository<Project,Long> { List<Project> findByTeamId(Long teamId); }

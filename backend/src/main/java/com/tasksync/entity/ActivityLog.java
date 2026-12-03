@@ -1,0 +1,4 @@
+package com.tasksync.entity;
+import jakarta.persistence.*; import lombok.*; import java.time.Instant;
+@Entity @Table(name="activity_logs",indexes=@Index(columnList="task_id,created_at")) @Getter @Setter @NoArgsConstructor
+public class ActivityLog { @Id @GeneratedValue(strategy=GenerationType.IDENTITY) private Long id; @Column(name="task_id") private Long taskId; @Column(name="actor_id",nullable=false) private Long actorId; @Column(nullable=false,length=50) private String action; @Column(nullable=false,length=100) private String resourceType; @Column(name="resource_id",nullable=false) private Long resourceId; @Column(nullable=false) private Instant createdAt=Instant.now(); public ActivityLog(Long taskId,Long actorId,String action,String resourceType,Long resourceId){this.taskId=taskId;this.actorId=actorId;this.action=action;this.resourceType=resourceType;this.resourceId=resourceId;} }

@@ -1,0 +1,19 @@
+﻿# Java / Maven
+**/target/
+.m2/
+**/.m2/
+
+# Local configuration and secrets
+.env
+**/.env
+*.local
+
+# IDE and OS files
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Temporary live verification harness (contains synthetic QA account setup)
+backend/live-check/

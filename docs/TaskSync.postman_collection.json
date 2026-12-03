@@ -1,0 +1,52 @@
+{
+  "info": {"name":"TaskSync Backend API","description":"API requests matching the backend contract. Register and login first; paste data.accessToken into token.","schema":"https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},
+  "auth":{"type":"bearer","bearer":[{"key":"token","value":"{{token}}","type":"string"}]},
+  "variable":[{"key":"baseUrl","value":"http://localhost:8080/api"},{"key":"token","value":""},{"key":"teamId","value":"1"},{"key":"userId","value":"2"},{"key":"projectId","value":"1"},{"key":"taskId","value":"1"},{"key":"commentId","value":"1"},{"key":"notificationId","value":"1"}],
+  "item":[
+    {"name":"Authentication","item":[
+      {"name":"Register","request":{"auth":{"type":"noauth"},"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"name\":\"Example User\",\"email\":\"user@example.com\",\"password\":\"change-this-password\"}"},"url":"{{baseUrl}}/auth/register"}},
+      {"name":"Login","request":{"auth":{"type":"noauth"},"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"email\":\"user@example.com\",\"password\":\"change-this-password\"}"},"url":"{{baseUrl}}/auth/login"}},
+      {"name":"Current user","request":{"method":"GET","url":"{{baseUrl}}/auth/me"}}]},
+    {"name":"Users","item":[
+      {"name":"Search users","request":{"method":"GET","url":"{{baseUrl}}/users/search?q=member"}},
+      {"name":"Update my profile","request":{"method":"PUT","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"name\":\"Updated Name\"}"},"url":"{{baseUrl}}/users/me"}}]},
+    {"name":"Teams","item":[
+      {"name":"Create team","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"name\":\"Example Team\",\"description\":\"Demo team\"}"},"url":"{{baseUrl}}/teams"}},
+      {"name":"List my teams","request":{"method":"GET","url":"{{baseUrl}}/teams"}},
+      {"name":"Get team","request":{"method":"GET","url":"{{baseUrl}}/teams/{{teamId}}"}},
+      {"name":"Update team","request":{"method":"PUT","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"name\":\"Updated Team\",\"description\":\"Description\"}"},"url":"{{baseUrl}}/teams/{{teamId}}"}},
+      {"name":"Delete team","request":{"method":"DELETE","url":"{{baseUrl}}/teams/{{teamId}}"}},
+      {"name":"List members","request":{"method":"GET","url":"{{baseUrl}}/teams/{{teamId}}/members"}},
+      {"name":"Add member","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"userId\":{{userId}}}"},"url":"{{baseUrl}}/teams/{{teamId}}/members"}},
+      {"name":"Change member role","request":{"method":"PATCH","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"role\":\"TEAM_LEADER\"}"},"url":"{{baseUrl}}/teams/{{teamId}}/members/{{userId}}/role"}},
+      {"name":"Remove member","request":{"method":"DELETE","url":"{{baseUrl}}/teams/{{teamId}}/members/{{userId}}"}},
+      {"name":"List team projects","request":{"method":"GET","url":"{{baseUrl}}/teams/{{teamId}}/projects"}}]},
+    {"name":"Projects","item":[
+      {"name":"Create project","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"teamId\":{{teamId}},\"name\":\"Example Project\",\"status\":\"PLANNED\",\"startDate\":\"2026-12-03\",\"deadline\":\"2026-12-31\"}"},"url":"{{baseUrl}}/projects"}},
+      {"name":"List accessible projects","request":{"method":"GET","url":"{{baseUrl}}/projects"}},
+      {"name":"Get project","request":{"method":"GET","url":"{{baseUrl}}/projects/{{projectId}}"}},
+      {"name":"Update project","request":{"method":"PUT","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"teamId\":{{teamId}},\"name\":\"Updated Project\",\"status\":\"IN_PROGRESS\"}"},"url":"{{baseUrl}}/projects/{{projectId}}"}},
+      {"name":"Delete project","request":{"method":"DELETE","url":"{{baseUrl}}/projects/{{projectId}}"}},
+      {"name":"Project analytics","request":{"method":"GET","url":"{{baseUrl}}/projects/{{projectId}}/analytics"}}]},
+    {"name":"Tasks and comments","item":[
+      {"name":"Create task","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"projectId\":{{projectId}},\"title\":\"First task\",\"priority\":\"MEDIUM\",\"dueDate\":\"2026-12-20\",\"assigneeIds\":[]}"},"url":"{{baseUrl}}/tasks"}},
+      {"name":"List project tasks","request":{"method":"GET","url":"{{baseUrl}}/projects/{{projectId}}/tasks?status=TODO&priority=MEDIUM&search=First"}},
+      {"name":"Get task","request":{"method":"GET","url":"{{baseUrl}}/tasks/{{taskId}}"}},
+      {"name":"My tasks","request":{"method":"GET","url":"{{baseUrl}}/tasks/my-tasks"}},
+      {"name":"Update task","request":{"method":"PUT","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"title\":\"Updated task\",\"description\":\"Details\",\"priority\":\"HIGH\",\"version\":0}"},"url":"{{baseUrl}}/tasks/{{taskId}}"}},
+      {"name":"Change task status","request":{"method":"PATCH","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"status\":\"IN_PROGRESS\",\"version\":0}"},"url":"{{baseUrl}}/tasks/{{taskId}}/status"}},
+      {"name":"Change task assignees","request":{"method":"PATCH","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"assigneeIds\":[{{userId}}],\"version\":0}"},"url":"{{baseUrl}}/tasks/{{taskId}}/assignees"}},
+      {"name":"Delete task","request":{"method":"DELETE","url":"{{baseUrl}}/tasks/{{taskId}}"}},
+      {"name":"Add comment","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"body\":\"Comment text\"}"},"url":"{{baseUrl}}/tasks/{{taskId}}/comments"}},
+      {"name":"List comments","request":{"method":"GET","url":"{{baseUrl}}/tasks/{{taskId}}/comments"}},
+      {"name":"Edit comment","request":{"method":"PUT","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"body\":\"Edited comment\"}"},"url":"{{baseUrl}}/comments/{{commentId}}"}},
+      {"name":"Delete comment","request":{"method":"DELETE","url":"{{baseUrl}}/comments/{{commentId}}"}},
+      {"name":"Task activity","request":{"method":"GET","url":"{{baseUrl}}/tasks/{{taskId}}/activities"}}]},
+    {"name":"Notifications","item":[
+      {"name":"List notifications","request":{"method":"GET","url":"{{baseUrl}}/notifications"}},
+      {"name":"Unread count","request":{"method":"GET","url":"{{baseUrl}}/notifications/unread-count"}},
+      {"name":"Mark notification read","request":{"method":"PATCH","url":"{{baseUrl}}/notifications/{{notificationId}}/read"}},
+      {"name":"Mark all read","request":{"method":"PATCH","url":"{{baseUrl}}/notifications/read-all"}}]},
+    {"name":"Dashboard","item":[{"name":"Get dashboard analytics","request":{"method":"GET","url":"{{baseUrl}}/dashboard"}}]}
+  ]
+}
