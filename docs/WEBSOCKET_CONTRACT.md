@@ -1,6 +1,6 @@
 # TaskSync WebSocket contract
 
-Endpoint: `ws://localhost:8080/ws` using native WebSocket with STOMP (no SockJS). WebSocket CORS is configured separately and allows `http://localhost:5173`. STOMP application prefix is `/app`; simple broker prefixes are `/topic` and `/queue`; user destination prefix is `/user`.
+Endpoint: `ws://localhost:8080/ws` using native WebSocket with STOMP (no SockJS). The handshake uses the same required `FRONTEND_ORIGIN` setting as REST CORS. STOMP application prefix is `/app`; simple broker prefixes are `/topic` and `/queue`; user destination prefix is `/user`.
 
 The HTTP WebSocket upgrade at `/ws` is permitted by the REST security filter so the client can establish the transport. Authentication is then required in the STOMP `CONNECT` frame as described below; an unauthenticated STOMP session is rejected.
 

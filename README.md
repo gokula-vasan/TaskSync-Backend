@@ -12,7 +12,7 @@ CREATE USER 'tasksync'@'localhost' IDENTIFIED BY 'choose-a-local-password';
 GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, ALTER, INDEX, REFERENCES ON tasksync_db.* TO 'tasksync'@'localhost';
 ```
 
-The backend includes Spring Boot's Flyway starter and the Flyway MySQL module. Flyway reads `classpath:db/migration`, validates and applies versioned migrations during startup, before Hibernate validates the schema. Hibernate remains set to `ddl-auto: validate`; Flyway clean is disabled. Set process environment variables before running; Spring Boot does not load `.env` automatically. `backend/.env.example` lists variables. For a VS Code PowerShell terminal:
+The backend includes Spring Boot's Flyway starter and the Flyway MySQL module. Flyway reads `classpath:db/migration`, validates and applies versioned migrations during startup, before Hibernate validates the schema. Hibernate remains set to `ddl-auto: validate`; Flyway clean is disabled. Set process environment variables before running; Spring Boot does not load `.env` automatically. `backend/.env.example` lists required database, JWT and frontend origin settings plus optional server port. For a VS Code PowerShell terminal:
 
 ```powershell
 $env:DB_URL='jdbc:mysql://localhost:3306/tasksync_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC'
@@ -20,6 +20,7 @@ $env:DB_USERNAME='tasksync'
 $env:DB_PASSWORD='your-local-password'
 $env:JWT_SECRET='replace-with-at-least-32-random-bytes'
 $env:JWT_EXPIRATION_SECONDS='3600'
+$env:FRONTEND_ORIGIN='http://localhost:5173'
 ```
 
 Generate a secret with `openssl rand -base64 48`. Never commit credentials. JWT startup fails if the secret is shorter than 32 bytes.
@@ -56,4 +57,4 @@ Live and automated verification status is recorded in [docs/BACKEND_TEST_REPORT.
 - **Maven local repo path:** if Maven tries writing into an inaccessible `C:\.m2`, use `mvn "-Dmaven.repo.local=D:/TaskSync/.m2/repository" <goal>`.
 - **Database connection:** check MySQL is running, `tasksync_db` exists, and DB environment variables match the local account.
 - **Schema validation:** confirm the `DB_URL`, `DB_USERNAME`, and `DB_PASSWORD` values are available in the same terminal that starts Maven. Flyway startup messages should show validation and migration to the latest version before Hibernate validation. Existing databases that already contain tables but have no `flyway_schema_history` need their current schema reviewed before selecting a Flyway baseline; do not baseline blindly or edit a migration that has already been deployed.
-- **Browser CORS:** default frontend origin is `http://localhost:5173`; set `FRONTEND_ORIGIN` as needed. WebSocket allowed origins are configured separately.
+- **Browser CORS/WebSocket:** REST and WebSocket handshakes use the same required `FRONTEND_ORIGIN` value. Set it to the frontend's exact origin in each environment.
